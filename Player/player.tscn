@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://byque4w54oowj"]
+
+[ext_resource type="Script" uid="uid://c6ba85agjfcwg" path="res://Player/Scripts/player.gd" id="1_l8h54"]
+[ext_resource type="Script" uid="uid://c0t5d6flu5w2w" path="res://Player/States/idle.gd" id="2_btcbx"]
+[ext_resource type="Script" uid="uid://5bh0x2u4gcmy" path="res://Player/States/run.gd" id="3_gwnis"]
+[ext_resource type="Script" uid="uid://d4nncsy5ltl5l" path="res://Player/States/jump.gd" id="4_k53q1"]
+[ext_resource type="Script" uid="uid://ca2bbygj0ycgk" path="res://Player/States/fall.gd" id="5_fhl08"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_vjjme"]
+size = Vector2(10, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjjme"]
+size = Vector2(10, 30)
+
+[node name="Player" type="CharacterBody2D" unique_id=716958639]
+script = ExtResource("1_l8h54")
+
+[node name="States" type="Node" parent="." unique_id=1773862269]
+
+[node name="Idle" type="Node" parent="States" unique_id=1853212590]
+unique_name_in_owner = true
+script = ExtResource("2_btcbx")
+
+[node name="Run" type="Node" parent="States" unique_id=1537114207]
+unique_name_in_owner = true
+script = ExtResource("3_gwnis")
+
+[node name="Jump" type="Node" parent="States" unique_id=1043723432]
+unique_name_in_owner = true
+script = ExtResource("4_k53q1")
+
+[node name="Fall" type="Node" parent="States" unique_id=1833111230]
+unique_name_in_owner = true
+script = ExtResource("5_fhl08")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1966359307]
+position = Vector2(0, -15)
+texture = SubResource("PlaceholderTexture2D_vjjme")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=445991142]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_vjjme")
+
+[node name="Label" type="Label" parent="." unique_id=401806004]
+offset_left = -20.0
+offset_top = -43.0
+offset_right = 20.0
+offset_bottom = -20.0
+theme_override_font_sizes/font_size = 5
+text = "label"
+horizontal_alignment = 1
